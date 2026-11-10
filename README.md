@@ -1,4 +1,4 @@
-# Image Restoration
+# RangeIR
 
 PyTorch implementation of attention-range mixing, spatial prompts and
 per-task low-rank adapters for image denoising, deraining, dehazing, motion
@@ -57,29 +57,50 @@ checkpoint; evaluation reads the setting-specific base checkpoint from pretraine
 
 ## Training
 
-Example first-stage configuration (choose settings for the intended experiment):
+The commands below illustrate first-stage training. Set the options to match
+the configuration of the experiment being reproduced:
 
 ```bash
-python train_range.py --setting 5d   --pretrained pretrained/restoration_5d.pth.tar   --save_dir runs/stage1 --spatial 1 --prompt 1 --iters 2000
+python train_range.py \
+  --setting 5d \
+  --pretrained pretrained/restoration_5d.pth.tar \
+  --save_dir runs/stage1 \
+  --spatial 1 \
+  --prompt 1 \
+  --iters 2000
 ```
 
 A second stage can initialize the range heads and enable low-rank adapters:
 
 ```bash
-python train_range.py --setting 5d   --pretrained pretrained/restoration_5d.pth.tar   --init runs/stage1/step_02000.pth.tar --save_dir runs/stage2   --spatial 1 --prompt 1 --lora_rank 8 --lora_lr 2e-4 --iters 3000
+python train_range.py \
+  --setting 5d \
+  --pretrained pretrained/restoration_5d.pth.tar \
+  --init runs/stage1/step_02000.pth.tar \
+  --save_dir runs/stage2 \
+  --spatial 1 \
+  --prompt 1 \
+  --lora_rank 8 \
+  --lora_lr 2e-4 \
+  --iters 3000
 ```
 
 Use --setting 3d with the three-task base checkpoint for denoising at sigma
 15/25/50, deraining and dehazing. Five-task evaluation uses sigma 25 plus
 deraining, dehazing, deblurring and low-light enhancement. All training options
 are available through python train_range.py --help after installing dependencies.
-Examples specify a usable configuration, not verified paper-result hyperparameters.
 
 ## Evaluation
 
 ```bash
 mkdir -p runs/eval
-python eval_range.py --setting 5d   --ckpt runs/stage1/step_02000.pth.tar   --spatial 1 --prompt 1 --blur_stride 1 --out runs/eval/stage1.json
+python eval_range.py \
+  --setting 5d \
+  --ckpt runs/stage1/step_02000.pth.tar \
+  --spatial 1 \
+  --prompt 1 \
+  --blur_stride 1 \
+  --out runs/eval/stage1.json
 ```
 
 Match --spatial, --prompt, --lora_rank and --full_tasks to the trained model.
@@ -99,7 +120,11 @@ If a configuration restores selected task slices from a reference checkpoint,
 the included helper applies that operation without retraining:
 
 ```bash
-python compose_ckpt.py --lora runs/stage2/step_03000.pth.tar   --ref runs/stage1/step_02000.pth.tar --off_tasks denoise   --out runs/composed.pth.tar
+python compose_ckpt.py \
+  --lora runs/stage2/step_03000.pth.tar \
+  --ref runs/stage1/step_02000.pth.tar \
+  --off_tasks denoise \
+  --out runs/composed.pth.tar
 ```
 
 This zeros the selected task's adapter B tensors and restores its range tables
@@ -116,5 +141,6 @@ Use compatible architecture options and ranks when loading the composed model.
 - utils/: datasets, crop/augmentation helpers and PSNR/SSIM metrics.
 - THIRD_PARTY_NOTICES.md and licenses/: upstream attribution and license text.
 
-Dataset images, weights, local manifests, logs and Git history are not included.
+Dataset images and checkpoints are supplied separately. Generated data links,
+manifests and experiment outputs are excluded by .gitignore.
 See THIRD_PARTY_NOTICES.md for source attribution and upstream distribution terms.
