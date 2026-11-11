@@ -82,8 +82,58 @@ configuration. Evaluation also requires the setting-specific base checkpoint in
 `pretrained/`. `--blur_stride 1` evaluates all GoPro test images; `--x8 1` enables
 self-ensembling. See each script's `--help` for additional options.
 
-## Third-party licenses
+## Third-party notices and licenses
 
-Third-party attribution, distribution terms and applicable license text are
-provided in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and
-[licenses/](licenses/).
+<details>
+<summary>Third-party attribution and license terms</summary>
+
+- This implementation builds on DFPIR, "Degradation-Aware Feature Perturbation
+  for All-in-One Image Restoration" (CVPR 2025):
+  https://github.com/TxpHome/DFPIR.
+- The base network includes code attributed to PromptIR, "Prompting for
+  All-in-One Blind Image Restoration", by Vaishnav Potlapalli, Syed Waqas Zamir,
+  Salman Khan and Fahad Shahbaz Khan: https://arxiv.org/abs/2306.13090.
+  The Academic Public License for inherited PromptIR code and modifications
+  is reproduced below.
+- The image utility source attributes its code to Boyun Li.
+- Window statistics reference TLC (Chu et al., ECCV 2022); the matching and
+  load-balancing objectives reference QuReC, equations 7 and 5, respectively.
+- CLIP is an external dependency from https://github.com/openai/CLIP
+  and is distributed under its own license.
+
+No DFPIR license text is included in the supplied source. Distribution rights
+for inherited DFPIR code require confirmation from its rights holders.
+The PromptIR license does not establish a license for the entire repository.
+
+## ACADEMIC PUBLIC LICENSE
+
+### Permissions
+:heavy_check_mark: Non-Commercial use
+:heavy_check_mark: Modification
+:heavy_check_mark: Distribution
+:heavy_check_mark: Private use
+
+### Limitations
+:x: Commercial Use
+:x: Liability
+:x: Warranty
+
+### Conditions
+:information_source: License and copyright notice
+:information_source: Same License
+
+PromptIR is free for use in noncommercial settings: at academic institutions for teaching and research use, and at non-profit research organizations.
+You can use PromptIR in your research, academic work, non-commercial work, projects and personal work. We only ask you to credit us appropriately. 
+
+You have the right to use the software, to distribute copies, to receive source code, to change the software and distribute your modifications or the modified software.
+If you distribute verbatim or modified copies of this software, they must be distributed under this license.
+This license guarantees that you're safe when using PromptIR in your work, for teaching or research.
+This license guarantees that PromptIR will remain available free of charge for nonprofit use.
+You can modify PromptIR to your purposes, and you can also share your modifications.
+
+If you would like to use PromptIR in commercial settings, contact us so we can discuss options. Send an email to vaishnav.potlapalli@mbzuai.ac.ae
+
+
+
+
+</details>
